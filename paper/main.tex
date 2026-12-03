@@ -1,0 +1,412 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Partial coverage of a simplex by one smaller translate]{Partial coverage of a simplex by one smaller translate}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\hypersetup{pdftitle={Partial coverage of a simplex by one smaller translate},pdfauthor={Yitzchak Shmalo}}
+\subjclass[2020]{52C17, 52A20, 91A05}
+\keywords{partial covering, simplex, homothetic copies, covering functional, fractional covering}
+
+\begin{abstract}
+We find the largest fraction of the points of any finite subset of a simplex $\Delta$ of dimension $m-1\ge2$ that
+one translate of $(1-t)\Delta$ can always cover, for every $t\le1/(m-1)$. This answers, for the pair $(\Delta,\Delta)$,
+a question of Bezdek and Henderschedt on partial coverings by convex sets. The fraction is $1/m$ for $0<t\le1/m$, then
+$1/(m+1)$, and then it decreases in infinitely many explicit steps to $(m-2)/(m(m-1))$ at $t=1/(m-1)$, a value that
+no finite set attains. In each case a random translate taking finitely many values covers every point of $\Delta$ with at least this
+probability. The end of the step at $1/(m+1)$ recovers the value of the covering functional $\Gamma_{m+1}$ of a
+simplex found by Yu, Gao, He and Wu.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Bezdek and Henderschedt~\cite{BH} studied the largest number of points of an $n$-point planar set of diameter at most
+$1$ that can always be covered by one disk of radius $r$. Among the questions at the end of their paper they note
+that the partial covering problem has an analogous variant for every pair of convex sets $(K,L)$~\cite[Section~5]{BH}.
+We take $K=L$ a simplex: how many points of an $n$-point subset of a simplex can always be covered by one translate of
+a smaller homothetic copy of the same simplex? We answer this for every dimension and every scale $1-t$ with
+$t\le1/(m-1)$, which is the range in which the part of the simplex left over by its $m$ corner translates is again a
+simplex.
+
+Whole covers of a simplex by homothetic copies have been studied through the covering functionals $\Gamma_p$; Yu, Gao,
+He and Wu~\cite{YGHW} determine $\Gamma_{m+1}$ for a simplex with $m$ vertices and bound further values. A whole cover
+by $p$ translates gives the fraction $1/p$, but below the scale of such a cover the question is how well a
+\emph{random} translate can do against a \emph{hidden} finite set, and the answer is in general not the reciprocal of an
+integer. Yu, Gao, He and Wu show that in this range of scales the part of the simplex not covered by the corner
+translates is again a simplex~\cite[Lemma~8]{YGHW}, and reduce whole covers to covers of that simplex~\cite[Lemma~7]{YGHW}.
+The idea of the proof here is that each translate acts on this remaining simplex as a coordinatewise test
+$b+d\le\one$, and that on each band of scales these tests reduce to a
+finite game on compositions of an integer $k$ in which a two-part random composition hits every composition with the
+same probability.
+
+By affine invariance we work with the standard simplex
+\[
+\Delta=\Bigl\{x\in\R^m:\ x_i\ge0,\ \sum_{i=1}^m x_i=1\Bigr\},\qquad m\ge3,
+\]
+whose dimension is $m-1$. Fix $0\le t<1$. A translate of $(1-t)\Delta$ that meets $\Delta$ lies in the hyperplane
+$\sum x_i=1$, and every such translate has the form
+\[
+T_a=\Bigl\{x\in\R^m:\ \sum_i x_i=1,\ x_i\ge a_i\ \text{for all } i\Bigr\}=a+(1-t)\Delta,\qquad a\in\R^m,\ \sum_i a_i=t .
+\]
+For a finite set $S\subset\Delta$ put $\kappa_t(S)=\max_a|S\cap T_a|$, and define
+\[
+N_n(t)=\min\{\kappa_t(S):\ S\subset\Delta,\ |S|=n\},\qquad P(t)=\inf_{n\ge1}\frac{N_n(t)}{n}.
+\]
+Since a translate of $(1-t')\Delta$ lies in a translate of $(1-t)\Delta$ when $t\le t'$, $N_n$ and $P$ are
+nonincreasing in $t$. Write $e_1,\dots,e_m$ for the vertices of $\Delta$ and
+\[
+t_*=\frac1{m-1},\qquad \tau_{-1}=\frac1m,\qquad
+\tau_k=\frac{(m-1)k+m}{(m-1)^2k+m^2-m+1},
+\]
+\[
+P_k=\frac{(m-2)k+m}{m\bigl((m-1)k+m+1\bigr)}\quad(k\ge0).
+\]
+The numbers $\tau_k$ increase strictly to $t_*$, the numbers $P_k$ decrease strictly to
+$P_*=(m-2)/(m(m-1))$, and $P_0=1/(m+1)$.
+
+\begin{theorem}\label{thm:main}
+Let $m\ge3$.
+\begin{enumerate}
+\item[(a)] $P(0)=1$, and $P(t)=1/m$ for $0<t\le 1/m$.
+\item[(b)] For $k\ge0$ and $\tau_{k-1}<t\le\tau_k$ we have $P(t)=P_k$.
+\item[(c)] $P(t_*)=P_*=(m-2)/(m(m-1))$, and $N_n(t_*)>nP_*$ for every $n$.
+\end{enumerate}
+For every $0\le t\le t_*$ there is a probability distribution on finitely many translates $T_a$ under which every
+point of $\Delta$ is covered with probability at least $P(t)$. For $t\le\tau_0$ the counts are exact:
+$N_n(t)=\lceil n/m\rceil$ for $0<t\le1/m$ and $N_n(t)=\lceil n/(m+1)\rceil$ for $1/m<t\le\tau_0$.
+\end{theorem}
+
+For the triangle ($m=3$), $P=1/3$ for scales $2/3\le 1-t<1$, $P=1/4$ for $4/7\le1-t<2/3$, $P=2/9$ for
+$6/11\le1-t<4/7$, $P=5/24$ for $8/15\le 1-t<6/11$, and in general $P_k=(k+3)/(6(k+2))$ for
+$(2k+4)/(4k+7)\le1-t<(2k+2)/(4k+3)$; the values tend to $1/6$ as the scale decreases to $1/2$.
+
+\begin{remark}\label{rem:fractional}
+Theorem~\ref{thm:main} says that $1/P(t)$ is the fractional covering number of $\Delta$ by translates of
+$(1-t)\Delta$, the weighted covering number $N_\omega(\Delta,(1-t)\Delta)$ of Artstein-Avidan and
+Slomka~\cite[Definition~1.1]{AS}, and that it is attained by a finite fractional cover. Indeed the distribution in the theorem divided by
+$P(t)$ is a fractional cover of total weight $1/P(t)$; conversely, if $\nu$ is a finitely supported probability
+measure on $\Delta$ with $\nu(T_a)\le p$ for all $a$ (such measures with $p$ arbitrarily close to $P(t)$ are
+constructed in the proof), then any fractional cover $(w_a)$ satisfies $1\le\sum_a w_a\nu(T_a)\le p\sum_a w_a$. In particular part (a) gives
+$\lim_{t\to0^+}N_\omega(\Delta,(1-t)\Delta)=m$, the dimension plus one; for a general convex body $K\subset\R^n$
+Artstein-Avidan and Slomka bound $\lim_{\lambda\to1^-}N_\omega(K,\lambda K)$ by $\binom{2n}{n}$~\cite[Theorem~1.10]{AS}.
+\end{remark}
+
+\begin{remark}\label{rem:yu}
+For a convex body $K$ let $\Gamma_p(K)$ be the least $\gamma$ such that $K$ is covered by $p$ translates of
+$\gamma K$. Part (b) with $k=0$ shows that $\Delta$ is covered by $m+1$ translates of $(1-\tau_0)\Delta$, and part (b)
+with $k=1$ shows that for $t>\tau_0$ no $m+1$ translates of $(1-t)\Delta$ cover $\Delta$, since such a cover would
+give $P(t)\ge1/(m+1)>P_1$. Hence
+\[
+\Gamma_{m+1}(\Delta)=1-\tau_0=\frac{(m-1)^2}{m^2-m+1},
+\]
+which is Theorem~10 of Yu, Gao, He and Wu~\cite{YGHW}, stated there as $\Gamma_{n+2}(\Delta_n)=n^2/(n^2+n+1)$ with
+$n=m-1$. In~\cite{YGHW} the upper bound is quoted from earlier work and the lower bound is deduced from Lemmas~7
+and~8 there. Here the lower bound for $\Gamma_{m+1}(\Delta)$ follows from the finite sets of Section~\ref{sec:proofb} with $k=1$: for $\tau_0<t\le\tau_1$
+no translate of $(1-t)\Delta$ covers more than a fraction close to $P_1<1/(m+1)$ of such a set.
+\end{remark}
+
+The proof has three ingredients. Points outside the $m$ corner translates form a smaller simplex, the
+\emph{core}~\cite[(4) and Lemma~8]{YGHW}, on which every translate acts as a test of the form $b_i+d_i\le1$ (Section~\ref{sec:core}). On the
+band $(\tau_{k-1},\tau_k]$ these tests reduce exactly to a finite problem on compositions of $k$ into $m$ parts
+(Section~\ref{sec:grid}), and the finite problem has an explicit equalizing distribution supported on compositions
+with at most two nonzero parts (Section~\ref{sec:equalizing}). Throughout, inequalities between vectors are
+coordinatewise and $\one=(1,\dots,1)$.
+
+\section{Two general lemmas}\label{sec:general}
+
+For a nonempty finite set $B\subset\R^m$ put $c(B)=\sum_i\min_{x\in B}x_i$.
+
+\begin{lemma}\label{lem:criterion}
+A finite set $B\subset\Delta$ lies in some translate $T_a$ if and only if $c(B)\ge t$.
+\end{lemma}
+
+\begin{proof}
+If $B\subset T_a$ then $a_i\le\min_B x_i$ for every $i$, so $t=\sum a_i\le c(B)$. Conversely, if $c(B)\ge t$, choose
+$a\le(\min_B x_i)_i$ with $\sum a_i=t$; then $B\subset T_a$.
+\end{proof}
+
+\begin{lemma}\label{lem:transfer}
+Let $0<t<1$ and $p\ge0$.
+\begin{enumerate}
+\item[(i)] If $\mu$ is a probability distribution on finitely many translates and every $x\in\Delta$ lies in a
+$\mu$-random translate with probability at least $p$, then $N_n(t)\ge\lceil np\rceil$ for every $n$.
+\item[(ii)] Let $X\subset\Delta$ be finite and $w:X\to\mathbb Z_{\ge0}$ with $\sum_X w=n$. Then there is an $n$-point
+set $S\subset\Delta$ with $\kappa_t(S)\le\max\{w(B):B\subset X,\ c(B)\ge t\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For an $n$-point set $S$ the expected number of points of $S$ in the random translate is at least $np$, so some
+translate contains at least $\lceil np\rceil$ points.
+
+(ii) Let $\delta>0$ be smaller than $(t-c(B))/m$ for every $B\subset X$ with $c(B)<t$. Replace each $x\in X$ by $w(x)$
+distinct points of $\Delta$ within coordinatewise distance $\delta$ of $x$, all these points being distinct; this is
+possible since $\Delta$ has no isolated points. Let $S$ be the result. If a translate contains a set $B'\subset S$,
+let $B\subset X$ be the set of points that the elements of $B'$ came from. Then $c(B)\ge c(B')-m\delta\ge t-m\delta$
+by Lemma~\ref{lem:criterion}, so $c(B)\ge t$ by the choice of $\delta$, and $|B'|\le w(B)$.
+\end{proof}
+
+\section{Corners and the core}\label{sec:core}
+
+A translate $T_a$ containing a vertex $e_i$ has $a_j\le0$ for $j\ne i$, hence $a_i\ge t$, and therefore
+\begin{equation}\label{eq:corner}
+T_a\cap\Delta\subset\{x\in\Delta:\ x_i\ge t\}=T_{te_i}\cap\Delta .
+\end{equation}
+We call $T_{te_1},\dots,T_{te_m}$ the corner translates.
+
+Now let $1/m<t\le t_*$ and put
+\[
+h=mt-1>0,\qquad \ell=t-h=1-(m-1)t\ge0,\qquad s=\frac{t-m\ell}{h}=\frac{(m^2-m+1)t-m}{mt-1}.
+\]
+For $b\in\Delta$ put $\phi(b)=t\one-hb$. Since $\sum_i\phi(b)_i=mt-h=1$ and $\phi(b)_i\ge t-h=\ell\ge0$, the map
+$\phi$ is an affine bijection of $\Delta$ onto the simplex $\phi(\Delta)\subset\Delta$, and $\phi(b)_i<t$ exactly when
+$b_i>0$. Conversely, if $x\in\Delta$ and $x_i<t$ for all $i$, then $b=(t\one-x)/h$ has positive coordinates summing
+to $1$. Hence the \emph{core}
+\[
+K=\{x\in\Delta:\ x_i<t\ \text{for all } i\}=\{\phi(b):\ b\in\Delta,\ b_i>0\ \text{for all } i\}
+\]
+is exactly the set of points of $\Delta$ missed by all corner translates. In the coordinates of~\cite{YGHW}, where
+the simplex has a vertex at the origin, the closure of $K$ is the set $P(n,\gamma)$ with $n=m-1$ and $\gamma=1-t$, and
+its description as a simplex is~\cite[Lemma~8]{YGHW}.
+
+\begin{lemma}\label{lem:tests}
+Let $\tau_0\le t\le t_*$, so that $s\ge0$.
+\begin{enumerate}
+\item[(i)] For every $d\in\R^m$ with $d\ge0$ and $\sum d_i=s$, the vector $a=\ell\one+hd$ satisfies $a\ge0$,
+$\sum a_i=t$, and $T_a\cap\phi(\Delta)=\{\phi(b):\ b\in\Delta,\ b+d\le\one\}$.
+\item[(ii)] For every translate $T_a$ there is $d\ge0$ with $\sum d_i=s$ such that
+$T_a\cap\phi(\Delta)\subset\{\phi(b):\ b\in\Delta,\ b+d\le\one\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For any $a$ with $\sum a_i=t$ define $d$ by $a=\ell\one+hd$; then $\sum d_i=(t-m\ell)/h=s$, and since $t-\ell=h$,
+\[
+\phi(b)\in T_a\iff t-hb_i\ge\ell+hd_i\ \ \forall i\iff b_i+d_i\le1\ \ \forall i .
+\]
+This gives (i). For (ii), the constraints with $d_i\le0$ hold automatically for $b\in\Delta$, so the set in question
+is $\{b\in\Delta: b_i\le1-d_i \text{ whenever } d_i>0\}$. As $\sum_i\max(d_i,0)\ge s$, there is $d'$ with
+$0\le d'\le\max(d,0)$ and $\sum d'_i=s$; replacing $d$ by $d'$ only enlarges the set.
+\end{proof}
+
+Note that $s\le1$, with equality only at $t=t_*$, and that $ds/dt=(m-1)/h^2>0$. A direct computation shows that
+$s=k/(k+1)$ exactly at $t=\tau_k$ and $s=0$ at $t=\tau_0$; thus $s\le0$ for $t\le\tau_0$, and for $k\ge1$
+\begin{equation}\label{eq:band}
+\tau_{k-1}<t\le\tau_k\iff \frac{k-1}{k}<s\le\frac{k}{k+1}.
+\end{equation}
+
+\section{The first two regimes}\label{sec:first}
+
+\emph{Proof of Theorem~\ref{thm:main}(a).} At $t=0$ the only translate is $\Delta$. Let $0<t\le1/m$. Every
+$x\in\Delta$ has some $x_i\ge1/m\ge t$, so the uniform distribution on the corner translates covers every point with
+probability at least $1/m$, and Lemma~\ref{lem:transfer}(i) gives $N_n(t)\ge\lceil n/m\rceil$. For the upper bound
+take $X=\{e_1,\dots,e_m\}$ with weights $\lceil n/m\rceil$ or $\lfloor n/m\rfloor$ summing to $n$. Two distinct
+vertices have $c=0<t$, so Lemma~\ref{lem:transfer}(ii) gives $N_n(t)\le\lceil n/m\rceil$. \qed
+
+\emph{Proof of Theorem~\ref{thm:main}(b) for $k=0$.} Let $1/m<t\le\tau_0$, so that $m\ell\ge t$. Every point of the
+core has all coordinates at least $\ell\ge t/m$, so the core lies in $T_{(t/m)\one}$, and the $m$ corner translates
+together with $T_{(t/m)\one}$ cover $\Delta$. The uniform distribution on these $m+1$ translates gives
+$N_n(t)\ge\lceil n/(m+1)\rceil$. For the upper bound take $X=\{e_1,\dots,e_m,g\}$ with $g=\one/m$ and weights
+$\lceil n/(m+1)\rceil$ or $\lfloor n/(m+1)\rfloor$. Two vertices have $c=0$, and a vertex with $g$ has $c=1/m<t$, so
+Lemma~\ref{lem:transfer}(ii) gives $N_n(t)\le\lceil n/(m+1)\rceil$. Hence $P(t)=1/(m+1)=P_0$. \qed
+
+\section{Reduction to compositions}\label{sec:grid}
+
+Fix $k\ge1$ and $t$ with $\tau_{k-1}<t\le\tau_k$, so that $(k-1)/k<s\le k/(k+1)$ by~\eqref{eq:band}. Let
+\[
+C=\Bigl\{p\in\mathbb Z_{\ge0}^m:\ \sum_i p_i=k\Bigr\},
+\]
+and say that $j\in C$ \emph{hits} $p\in C$ if $p+j\le k\one$. This relation is symmetric. We use $p\in C$ as the
+point $p/k\in\Delta$ and $j\in C$ as the vector $d=sj/k$.
+
+\begin{lemma}\label{lem:grid}
+Let $p,j\in C$. Then $p/k+sj/k\le\one$ if and only if $j$ hits $p$.
+\end{lemma}
+
+\begin{proof}
+If $p_i+j_i\le k$ then $p_i+sj_i\le k$, as $s\le1$. If $p_i+j_i\ge k+1$ then
+$p_i+sj_i\ge k+1-(1-s)j_i\ge k+1-(1-s)k>k$, since $(1-s)k<1$.
+\end{proof}
+
+\begin{lemma}\label{lem:dom1}
+Let $d\ge0$ with $\sum d_i=s$, and let $H\subset C$ be the set of $p$ with $p/k+d\le\one$. Then some $j\in C$
+hits every element of $H$.
+\end{lemma}
+
+\begin{proof}
+If $H$ is empty there is nothing to prove. Otherwise put $u_i=k-\max_{p\in H}p_i$, an integer with $u_i\ge kd_i$.
+Then $\sum u_i\ge ks>k-1$, so $\sum u_i\ge k$, and there is $j\in C$ with $j\le u$. For $p\in H$ we get
+$p_i+j_i\le\max_H p_i+u_i=k$.
+\end{proof}
+
+\begin{lemma}\label{lem:dom2}
+For every $b\in\Delta$ there is $p\in C$ such that every $j\in C$ that hits $p$ satisfies $b+sj/k\le\one$.
+\end{lemma}
+
+\begin{proof}
+For each $i$ let $q_i$ be the largest $l\in\{1,\dots,k\}$ with $b_i>1-s+s(l-1)/k$, and $q_i=0$ if there is none.
+Suppose that $\sum q_i\ge k+1$, and let $u\ge1$ be the number of $i$ with $q_i>0$. Summing the defining inequalities
+over these $i$,
+\[
+1\ge\sum_i b_i>u(1-s)+\frac sk\Bigl(\sum_i q_i-u\Bigr)\ge u(1-s)+\frac sk(k+1-u)=1+(u-1)\Bigl(1-s-\frac sk\Bigr)\ge1,
+\]
+where the last step uses $s\le k/(k+1)$. This is a contradiction, so $\sum q_i\le k$ and there is $p\in C$ with
+$p\ge q$. Let $j\in C$ hit $p$ and suppose $b_i+sj_i/k>1$ for some $i$. Then $j_i\ge1$, and $l=k-j_i+1\in\{1,\dots,k\}$
+satisfies $b_i>1-s+s(l-1)/k$, so $q_i\ge l$. Hence $p_i+j_i\ge q_i+j_i\ge k+1$, contradicting that $j$ hits $p$.
+\end{proof}
+
+\section{An equalizing distribution}\label{sec:equalizing}
+
+Let $\pi$ be the distribution of the random composition $\xi\in C$ obtained as follows: choose $I$ uniformly in
+$\{1,\dots,m\}$, let $I'=I+1$ modulo $m$, choose $J$ uniformly in $\{0,1,\dots,k\}$ independently of $I$, and put
+$\xi=Je_I+(k-J)e_{I'}$.
+
+\begin{lemma}\label{lem:equal}
+For every $p\in C$ the probability that $\xi$ hits $p$ equals
+\[
+v_k=1-\frac{2k}{m(k+1)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\sum_i(p_i+\xi_i)=2k$, at most one coordinate can have $p_i+\xi_i>k$, so the events
+$\{p_i+\xi_i>k\}$ are disjoint and $\xi$ misses $p$ with probability $\sum_i\Pr(p_i+\xi_i>k)$. Coordinate $i$
+receives $J$ when $I=i$ and $k-J$ when $I'=i$, and is $0$ otherwise. Hence
+\[
+\Pr(p_i+\xi_i>k)=\frac1m\Pr(J>k-p_i)+\frac1m\Pr(J<p_i)=\frac{2p_i}{m(k+1)},
+\]
+and summing over $i$ gives $2k/(m(k+1))$.
+\end{proof}
+
+A short computation gives
+\begin{equation}\label{eq:Pk}
+\frac{v_k}{1+mv_k}=P_k .
+\end{equation}
+
+\section{Proof of Theorem~\ref{thm:main}(b) for \texorpdfstring{$k\ge1$}{k>=1}}\label{sec:proofb}
+
+Let $\tau_{k-1}<t\le\tau_k$ and put $P=P_k=v_k/(1+mv_k)$, so that $1-mP=P/v_k$.
+
+\emph{Lower bound.} Let $\mu$ give mass $P$ to each corner translate and mass $(1-mP)\pi(j)$ to the translate
+$T_{a(j)}$, $a(j)=\ell\one+hsj/k$, for $j\in C$. Let $x\in\Delta$. If $x_i\ge t$ for some $i$, the corner translate
+$T_{te_i}$ covers $x$. Otherwise $x=\phi(b)\in K$ with $b\in\Delta$. Take $p$ from Lemma~\ref{lem:dom2}. For every
+$j$ that hits $p$ we have $b+sj/k\le\one$, so $x\in T_{a(j)}$ by Lemma~\ref{lem:tests}(i). By
+Lemma~\ref{lem:equal}, $x$ is covered with probability at least $(1-mP)v_k=P$. Lemma~\ref{lem:transfer}(i) gives
+$N_n(t)\ge\lceil nP\rceil$, so $P(t)\ge P$.
+
+\emph{Upper bound.} For $\eta\in(0,1)$ and $p\in C$ put $b_p^\eta=(1-\eta)p/k+\eta\one/m$ and
+$x_p^\eta=\phi(b_p^\eta)$. All coordinates of $b_p^\eta$ are positive, so $x_p^\eta\in K$. Distinct $p$ give distinct
+points. Let $X_\eta=\{e_1,\dots,e_m\}\cup\{x_p^\eta: \pi(p)>0\}$ with the probability weights $P$ on each vertex and
+$(1-mP)\pi(p)$ on $x_p^\eta$; these weights are rational.
+
+Call $B\subset C$ \emph{capturable} if $c(\{x_p^0:p\in B\})\ge t$. For a capturable $B$, Lemma~\ref{lem:criterion}
+and Lemma~\ref{lem:tests}(ii) give $d\ge0$ with $\sum d_i=s$ and $p/k+d\le\one$ for all $p\in B$, and then
+Lemma~\ref{lem:dom1} gives $j\in C$ hitting every element of $B$. Since $c$ depends continuously on $\eta$ and $C$ is
+finite, there is $\eta>0$ such that every $B\subset C$ with $c(\{x_p^\eta:p\in B\})\ge t$ is capturable.
+
+Fix this $\eta$ and let $A\subset X_\eta$ with $c(A)\ge t$. If $A$ contains a vertex $e_i$, then by
+Lemma~\ref{lem:criterion} and~\eqref{eq:corner} every point of $A$ has $i$-th coordinate at least $t$, so $A$
+contains no point of $K$ and no other vertex, and its weight is $P$. Otherwise $A=\{x_p^\eta:p\in B\}$ with $B$
+capturable, so some $j\in C$ hits every element of $B$. As the hitting relation is symmetric and $\pi$ is the law of
+$\xi$, Lemma~\ref{lem:equal} applied to $j$ shows that $\pi$ gives mass exactly $v_k$ to the set of compositions hit
+by $j$. The weight of $A$ is therefore at most $(1-mP)v_k=P$.
+
+Let $q$ be a common denominator of the weights, and for $n$ divisible by $q$ multiply them by $n$. By
+Lemma~\ref{lem:transfer}(ii), $N_n(t)\le nP$. Hence $P(t)\le P$, and $P(t)=P_k$ by~\eqref{eq:Pk}. \qed
+
+\section{The accumulation point}\label{sec:limit}
+
+\emph{Proof of Theorem~\ref{thm:main}(c).} At $t=t_*$ we have $\ell=0$, $h=t_*$ and $s=1$. Let $\mu$ give mass $P_*$
+to each corner translate and mass $(1-mP_*)/\binom m2$ to each translate $T_{h(e_i+e_j)/2}$, $i<j$. A point outside
+the corner translates is $\phi(b)$ with $b\in\Delta$. At most one coordinate of $b$ exceeds $1/2$, so by
+Lemma~\ref{lem:tests}(i) at most $m-1$ of the $\binom m2$ pair translates miss $\phi(b)$, and $\phi(b)$ is covered with
+probability at least $(1-mP_*)(1-2/m)$. With $v=1-2/m$ one checks $P_*=v/(1+mv)$, so this probability equals $P_*$, and
+$N_n(t_*)\ge\lceil nP_*\rceil$.
+
+Since $P$ is nonincreasing, $P(t_*)\le P_k$ for every $k$, so $P(t_*)=P_*$.
+
+For the strict inequality fix an $n$-point set $S\subset\Delta$. The numbers $c(B)$, $B\subset S$, are finitely many,
+so there is $\epsilon>0$ such that no $c(B)$ lies in $[t_*-\epsilon,t_*)$. By Lemma~\ref{lem:criterion} a subset of
+$S$ lies in a translate at $t_*-\epsilon$ exactly when it lies in a translate at $t_*$, so
+$\kappa_{t_*}(S)=\kappa_{t_*-\epsilon}(S)\ge nP(t_*-\epsilon)$. As $t_*-\epsilon<t_*$ lies in some band
+$(\tau_{k-1},\tau_k]$, $P(t_*-\epsilon)=P_k>P_*$. \qed
+
+The proofs of parts (b) and (c) also give the distribution of translates stated after the theorem, and
+Remark~\ref{rem:yu} follows from parts (b) for $k=0,1$ and the monotonicity of $P$.
+
+\section{Code and data availability}
+The proofs use no computation. The source of the paper is in the repository~\cite{Repo}.
+The Math Brain repository~\cite{MathBrainRepo} holds the shared memory in which the agents worked.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+In November 2026 a Codex agent (OpenAI), working on the variant posed in~\cite[Section~5]{BH}, proposed the values
+in Theorem~\ref{thm:main} with a proof based on the core, the reduction to compositions and the equalizing
+distribution. Claude Opus~5.5 agents (Anthropic), working in Claude Code, checked the proof line by line, derived the
+closed forms of $\tau_k$ and $P_k$, wrote out Lemma~\ref{lem:transfer} and the remarks, and wrote the paper. No
+computation is used in any proof. The author directed the work and is responsible for every mathematical claim in the
+paper, for any remaining error, and for decisions concerning its dissemination.
+
+The question is that of Bezdek and Henderschedt~\cite[Section~5]{BH}. The core and its description as a simplex are
+due to Yu, Gao, He and Wu~\cite[(4) and Lemma~8]{YGHW}, as is the value of $\Gamma_{m+1}(\Delta)$ recovered in
+Remark~\ref{rem:yu}; the weighted covering number of Remark~\ref{rem:fractional} is that of Artstein-Avidan and
+Slomka~\cite{AS}. The values of $P(t)$, the reduction to compositions and the equalizing distribution are proved here.
+
+\begin{thebibliography}{99}
+\bibitem{BH} A.~Bezdek and O.~Henderschedt, \emph{Shrinking the Jung radius: maximizing partial coverage of finite point
+sets}, preprint, version~2, 2025, \arxiv{2407.03553v2}.
+\bibitem{AS} S.~Artstein-Avidan and B.~A.~Slomka, \emph{On weighted covering numbers and the Levi-Hadwiger
+conjecture}, preprint, 2013, version~2, \arxiv{1310.7892v2}.
+\bibitem{YGHW} M.~Yu, S.~Gao, C.~He and S.~Wu, \emph{Estimations of covering functionals of simplices}, Math.
+Inequal. Appl. \textbf{26} (2023), 793--809, \url{https://doi.org/10.7153/mia-2023-26-48}.
+\bibitem{Repo} Y.~Shmalo, \emph{Partial coverage of a simplex by one smaller translate}, source repository, 2026,
+\url{https://github.com/yspennstate/simplex-partial-coverage}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
