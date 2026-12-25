@@ -1,5 +1,7 @@
 # Partial coverage of a simplex by one smaller translate
 
+Zenodo: [doi:10.5281/zenodo.24767310](https://doi.org/10.5281/zenodo.24767310) (all versions).
+
 Yitzchak Shmalo, December 2026.
 
 Let Delta be a simplex with m vertices (m >= 3) and 0 <= t < 1. For n points in Delta let N_n(t) be the largest k such
