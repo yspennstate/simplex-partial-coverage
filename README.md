@@ -17,7 +17,7 @@ are 1/3, 1/4, 2/9, 5/24, 1/5, ..., tending to 1/6. The step at 1/(m+1) recovers 
 Gamma_{m+1} of a simplex found by Yu, Gao, He and Wu, whose description of the part of the simplex left over by the
 corner translates the proof uses.
 
-- `paper/main.tex`, `paper/main.pdf`: the paper.
+- `paper/main.tex`, [`paper/main.pdf`](paper/main.pdf) ([Zenodo version](https://doi.org/10.5281/zenodo.24767311)): the paper.
 - `CREDITS.md`: the earlier results the paper uses.
 - `SHA256SUMS`: checksums of the files above.
 
